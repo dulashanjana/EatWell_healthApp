@@ -66,7 +66,7 @@
   const content = document.getElementById("quiz-content");
   const quizImageBase = modal.dataset.quizImageBase || "assets/";
   const profileStorageKey = "eatwellProfile";
-  const API_BASE = "http://localhost:8080/api";
+  const API_BASE = "https://eatwell-healthapp.onrender.com/api";
   const AUTH_TOKEN_KEY = "eatwellUserSession";
   const ACCOUNT_KEY = "eatwellAccount";
   const ADMIN_TOKEN_KEY = "eatwellAdminSession";
@@ -1372,7 +1372,7 @@
       });
     } catch (error) {
       console.error(`Could not reach ${endpoint}.`, error);
-      throw new Error(`Could not connect to ${endpoint}. Confirm the backend is running and open EatWell from http://localhost (not as a file).`);
+      throw new Error(`Could not connect to ${endpoint}. Confirm the backend is running.`);
     }
     let result = null;
     if (response.status !== 204) {
