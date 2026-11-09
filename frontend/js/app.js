@@ -1372,8 +1372,7 @@
       });
     } catch (error) {
       console.error(`Could not reach ${endpoint}.`, error);
-      throw new Error(`Could not connect to ${endpoint}. Confirm the backend is running.`);
-    }
+throw new Error("Unable to connect to the server. Please check your internet connection or try again shortly.");    }
     let result = null;
     if (response.status !== 204) {
       const responseText = await response.text();
