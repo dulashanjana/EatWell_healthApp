@@ -120,7 +120,7 @@
       return today;
     }
   }
-  async function fetchWithTimeout(url, options = {}, timeoutMs = 15000) {
+  async function fetchWithTimeout(url, options = {}, timeoutMs = 45000) {
     const controller = new AbortController();
     const timeoutId = window.setTimeout(() => controller.abort(), timeoutMs);
     try {
