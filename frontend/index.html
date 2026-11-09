@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#eef7f2">
+    <meta name="description" content="Build a weekly meal plan around your goals and preferences.">
+    <title>EatWell | Meal Recommendation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <link rel="stylesheet" href="./css/site-nav.css">
+    <link rel="stylesheet" href="./css/style.css?v=8">
+    <link rel="stylesheet" href="./css/admin.css?v=9">
+    <link rel="stylesheet" href="./css/home-sections.css?v=2">
+  </head>
+  <body data-page="home">
+    <header class="site-nav">
+      <div class="site-nav-inner">
+        <a class="site-brand" href="#home" data-page="home" aria-label="EatWell home"><img class="site-brand-logo" src="assets/EatwellLogo.png" alt="EatWell"></a>
+        <button class="site-nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-navigation"><span></span><span></span><span></span></button>
+        <div class="site-navigation" id="site-navigation">
+          <nav class="site-links">
+            <a href="#home" data-page="home">Home</a>
+            <a href="#meal-plan" data-page="meal-plan">Meal Plan</a>
+            <a href="#recipes" data-page="recipes">Recipes</a>
+            <a href="#nutrition" data-page="nutrition">Nutrition Tracking</a>
+            <a href="#profile" data-page="profile" data-profile-link hidden>Profile</a>
+            <a href="#about-section" data-about-link>About</a>
+          </nav>
+          <div class="site-actions">
+            <a class="site-action site-login" href="#login" data-auth-open="login">Login</a>
+            <a class="site-action site-signup" href="#signup" data-auth-open="signup">Sign Up</a>
+            <button class="site-action site-logout" type="button" data-site-logout hidden>Logout</button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main id="landing" class="landing">
+      <section class="hero-simple">
+        <div class="hero-center-content">
+          <img class="hero-main-title" src="assets/heading_text.png" alt="Eat Clean, Live Healthy.">
+          <p class="hero-subtitle">Answer a few quick questions about your goals, routine and preferences to get a personalized weekly meal plan.</p>
+          <button class="button button-primary button-large hero-cta-new" type="button" data-open-quiz>Build my meal plan <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+      <div id="how-it-works-container"></div>
+      <div id="features-container"></div>
+      <div id="about-container"></div>
+      <div id="footer-container"></div>
+    </main>
+
+    <section id="plan-results" class="recommendation-results" hidden aria-live="polite">
+      <section class="meal-plan-banner" aria-label="Your meal plan banner">
+        <p class="meal-plan-current-date" id="meal-plan-current-date"></p>
+        <div class="meal-plan-banner-actions">
+          <button class="button button-outline results-back-button" type="button" id="results-home">← Back to meal plan</button>
+          <button class="button button-primary" type="button" data-open-quiz>Get New Plan</button>
+          <button class="button button-outline delete-plan-button" id="delete-plan-button" type="button" hidden>Delete Plan</button>
+        </div>
+      </section>
+      <div id="plan-empty" class="plan-empty" hidden>
+        <span class="plan-empty-icon" aria-hidden="true">✳</span>
+        <h2>No Plan Generated Yet</h2>
+        <p>Take the quick quiz to create a weekly meal plan tailored to your goals and preferences.</p>
+        <button class="button button-primary" type="button" data-open-quiz>Take Quiz Now <span aria-hidden="true">→</span></button>
+      </div>
+      <p id="plan-loading" class="plan-loading" role="status" aria-live="polite" hidden>Loading your meal plan…</p>
+      <div id="plan-content" class="results-content" hidden>
+        <h1 id="plan-title" hidden>Your meal plan</h1>
+        <p id="plan-summary"></p>
+        <div class="plan-summary-cards" id="nutrition-summary"></div>
+        <div class="meal-plan-filters" role="group" aria-label="Filter meals by type">
+          <button class="meal-plan-filter is-active" type="button" data-meal-filter="all" aria-pressed="true">All Meals</button>
+          <button class="meal-plan-filter" type="button" data-meal-filter="Breakfast" aria-pressed="false">Breakfast</button>
+          <button class="meal-plan-filter" type="button" data-meal-filter="Lunch" aria-pressed="false">Lunch</button>
+          <button class="meal-plan-filter" type="button" data-meal-filter="Dinner" aria-pressed="false">Dinner</button>
+          <button class="meal-plan-filter" type="button" data-meal-filter="Snacks" aria-pressed="false">Snacks</button>
+        </div>
+        <div class="weekly-plan-days" id="meal-grid" aria-label="Today's meal plan followed by the next six days"></div>
+      </div>
+    </section>
+
+    <main id="recipe-catalog" class="recipe-catalog-page" hidden>
+      <div class="catalog-banner">
+        <img class="catalog-banner-image" src="assets/RecipeBanner.png" alt="Fresh ingredients for healthy recipe inspiration">
+      </div>
+      <section class="catalog-content">
+        <header class="catalog-heading">
+          <div><span class="eyebrow">FRESH IDEAS, EVERY DAY</span><h1>Recipe Explorer</h1><p>Browse the recipes in your EatWell collection.</p></div>
+          <label class="catalog-search"><span class="visually-hidden">Search recipes by name</span><input id="catalog-search" type="search" placeholder="Search recipes by name..." autocomplete="off"></label>
+        </header>
+        <div class="catalog-filters" aria-label="Recipe filters">
+          <label class="catalog-filter">Meal type
+            <select id="catalog-meal-filter">
+              <option value="all">All</option>
+              <option value="breakfast">Breakfast</option>
+              <option value="lunch">Lunch</option>
+              <option value="dinner">Dinner</option>
+              <option value="snack">Snack</option>
+            </select>
+          </label>
+          <label class="catalog-filter">Diet type
+            <select id="catalog-diet-filter">
+              <option value="all">All</option>
+              <option value="vegan">Vegan</option>
+              <option value="non-veg">Non-Veg</option>
+              <option value="keto">Keto</option>
+              <option value="low-carb">Low-Carb</option>
+            </select>
+          </label>
+          <button type="button" id="catalog-reset-filters" class="catalog-reset-filters" hidden>Reset Filters</button>
+        </div>
+        <p id="recipe-status" class="global-status-inline" role="status" aria-live="polite"></p>
+        <div id="recipe-grid" class="recipe-catalog-grid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <main id="profile-view" class="profile-page" hidden>
+      <header class="profile-heading">
+        <span class="eyebrow">YOUR WELLNESS, ALL IN ONE PLACE</span>
+        <h1>Your <span>profile.</span></h1>
+        <p>Keep your personal details, goals, and nutrition preferences close at hand.</p>
+        <p id="profile-quiz-prompt" class="profile-quiz-prompt" hidden>
+          Your quiz details will appear here after you complete the quiz.
+          <button class="button button-primary" type="button" data-open-quiz>Take the Quiz</button>
+        </p>
+      </header>
+      <section class="profile-hero" aria-label="Your profile banner">
+        <div class="profile-banner">
+          <img src="assets/profileBG.png" alt="A colorful spread of fresh vegetables and nourishing food">
+        </div>
+        <article class="profile-identity-card">
+          <div class="profile-avatar" id="profile-avatar" aria-hidden="true">E</div>
+          <div class="profile-identity">
+            <h2 id="profile-name">Your profile</h2>
+            <p class="identity-line"><span class="identity-icon" aria-hidden="true">✉</span><span id="profile-email"></span></p>
+            <p class="identity-line"><span class="identity-icon" aria-hidden="true">☎</span><span id="profile-mobile"></span></p>
+          </div>
+          <button class="button button-edit-profile" type="button" data-profile-edit>✎ <span>Edit Profile</span></button>
+        </article>
+      </section>
+
+      <section class="profile-grid" aria-label="Profile details">
+        <article class="dashboard-card personal-card">
+          <header class="dashboard-card-heading">
+            <span class="card-icon" aria-hidden="true">♙</span>
+            <div><h2>Personal Information</h2><span class="heading-underline"></span></div>
+          </header>
+          <dl class="profile-facts">
+            <div><dt><span aria-hidden="true">▦</span>Age</dt><dd id="profile-age">Not added</dd></div>
+            <div><dt><span aria-hidden="true">◉</span>Gender</dt><dd id="profile-gender">Not added</dd></div>
+            <div><dt><span aria-hidden="true">↕</span>Height</dt><dd id="profile-height">Not added</dd></div>
+            <div><dt><span aria-hidden="true">⚖</span>Current Weight</dt><dd id="profile-weight">Not added</dd></div>
+            <div><dt><span aria-hidden="true">⌁</span>Activity Level</dt><dd id="profile-activity">Not added</dd></div>
+          </dl>
+        </article>
+
+        <article class="dashboard-card goal-card">
+          <header class="dashboard-card-heading">
+            <span class="card-icon" aria-hidden="true">◎</span>
+            <div><h2>My Goal & Daily Target</h2><span class="heading-underline"></span></div>
+          </header>
+          <div class="goal-panel">
+            <div class="goal-row"><span class="goal-icon" aria-hidden="true">⚑</span><div><span class="fact-label">Goal</span><strong id="profile-goal">Not added</strong></div></div>
+            <div class="goal-row"><span class="goal-icon bulb" aria-hidden="true">♧</span><div><span class="fact-label">Target calories</span><strong id="profile-calories">Not calculated</strong></div></div>
+            <div class="goal-row"><span class="goal-icon" aria-hidden="true">◕</span><div><span class="fact-label">Plan style</span><strong id="profile-plan-mode">Not specified</strong></div></div>
+          </div>
+        </article>
+
+        <article class="dashboard-card diet-card">
+          <header class="dashboard-card-heading">
+            <span class="card-icon" aria-hidden="true">❧</span>
+            <div><h2>Diet Preferences</h2><span class="heading-underline"></span></div>
+          </header>
+          <dl class="profile-facts diet-facts">
+            <div><dt><span aria-hidden="true">⚒</span>Diet Type</dt><dd id="profile-diet">Not specified</dd></div>
+            <div><dt><span aria-hidden="true">▲</span>Allergies</dt><dd id="profile-allergies">Not specified</dd></div>
+            <div><dt><span aria-hidden="true">♥</span>Goals</dt><dd id="profile-goals">Not specified</dd></div>
+          </dl>
+        </article>
+
+        <article class="dashboard-card favorite-recipes-card">
+          <header class="dashboard-card-heading">
+            <span class="card-icon" aria-hidden="true">♥</span>
+            <div><h2>Favorite Recipes</h2><span class="heading-underline"></span></div>
+          </header>
+          <div id="profile-favorite-recipes" class="favorite-recipes-list" aria-live="polite">
+            <p class="favorite-recipes-empty">No favorite recipes saved yet.</p>
+          </div>
+        </article>
+
+        <article class="dashboard-card meal-plan-card">
+          <header class="dashboard-card-heading">
+            <span class="card-icon meal-icon" aria-hidden="true">⚒</span>
+            <div><h2>My Meal Plan</h2><span class="heading-underline"></span></div>
+          </header>
+          <div class="meal-plan-summary">
+            <div class="meal-illustration" aria-hidden="true">🥗</div>
+            <div><strong id="profile-meal-plan-title">Your personalized plan</strong><p id="profile-meal-plan-summary">Your quiz answers and weekly plan will appear here.</p></div>
+          </div>
+          <button class="button button-view-plan" type="button" data-profile-page="meal-plan">◉ <span>View My Meal Plan</span></button>
+        </article>
+      </section>
+      <footer class="profile-footer"><span>GOOD FOOD. GOOD MOOD.</span><span>YOUR ROUTINE, YOUR RECIPE FOR WELLNESS</span></footer>
+    </main>
+
+    <section id="nutrition-view" class="nutrition-view" hidden aria-label="Nutrition tracking dashboard">
+      <main class="dashboard" id="module-app">
+        <header class="dashboard-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> EATWELL · DAILY NUTRITION</p>
+            <h1>Your nutrition, <em>at a glance.</em></h1>
+            <p>Small, mindful choices add up. Here's how your day is taking shape.</p>
+          </div>
+          <label class="date-picker">Viewing date<input id="selected-date" type="date" aria-label="Choose tracking date"></label>
+        </header>
+        <p id="status" class="status-message" role="status" aria-live="polite"></p>
+        <section class="summary-grid" aria-label="Daily nutrition summary">
+          <article class="card calorie-card">
+            <div class="card-heading">
+              <div><span class="card-kicker">DAILY CALORIE GOAL</span><h2>Your energy balance</h2></div>
+              <span class="heading-icon" aria-hidden="true">◉</span>
+            </div>
+            <div class="calorie-content">
+              <div class="calorie-ring" id="calorie-ring" role="img" aria-label="0 calories consumed; daily goal not set">
+                <div class="ring-center"><strong id="calories-total">0</strong><span>kcal eaten</span></div>
+              </div>
+              <div class="calorie-copy">
+                <div class="goal-heading">
+                  <span class="goal-caption">Daily goal <strong><span id="calorie-goal">0</span> kcal</strong></span>
+                </div>
+                <p id="remaining-calories">Set a daily goal to track calories remaining.</p>
+                <div class="goal-track" aria-hidden="true"><span id="goal-progress"></span></div>
+                <small id="goal-percent">Daily goal not set</small>
+                <p id="goal-quiz-prompt" class="goal-quiz-prompt" hidden>
+                  <a class="button button-outline" href="#meal-plan">Take Quiz to calculate your goal</a>
+                </p>
+              </div>
+            </div>
+          </article>
+          <article class="card macro-card">
+            <div class="card-heading">
+              <div><span class="card-kicker">MACRONUTRIENTS</span><h2>A balanced plate</h2></div>
+              <span class="heading-icon macro-icon" aria-hidden="true">✳</span>
+            </div>
+            <div class="macro-total"><strong id="macro-total-grams">0</strong><span>g total</span><small>Daily distribution</small></div>
+            <div class="macro-bar" aria-label="Macronutrient distribution">
+              <span class="macro-segment carbs-segment" id="carbs-segment"></span>
+              <span class="macro-segment protein-segment" id="protein-segment"></span>
+              <span class="macro-segment fat-segment" id="fat-segment"></span>
+            </div>
+            <div class="macro-list">
+              <div class="macro-item"><span class="macro-dot carbs-dot"></span><span>Carbs</span><strong id="carbs-total">0g</strong><small id="carbs-percent">0%</small></div>
+              <div class="macro-item"><span class="macro-dot protein-dot"></span><span>Protein</span><strong id="protein-total">0g</strong><small id="protein-percent">0%</small></div>
+              <div class="macro-item"><span class="macro-dot fat-dot"></span><span>Fats</span><strong id="fat-total">0g</strong><small id="fat-percent">0%</small></div>
+            </div>
+          </article>
+        </section>
+        <section class="content-grid">
+          <article class="card meals-card">
+            <div class="card-heading meals-heading">
+              <div>
+                <span class="card-kicker">YOUR FOOD JOURNAL</span>
+                <h2>Additional Logged Meals</h2>
+                <p class="meals-subtitle">Log any extra food or snacks eaten outside your recommended meal plan.</p>
+              </div>
+              <button class="button button-primary add-meal-button" id="open-meal-modal" type="button"><span aria-hidden="true">＋</span> Add meal</button>
+            </div>
+            <div id="entries" class="meal-list"></div>
+          </article>
+          <article class="card weekly-card">
+            <div class="card-heading">
+              <div><span class="card-kicker">YOUR WEEK IN REVIEW</span><h2>Weekly progress</h2></div>
+              <span class="week-badge">Daily kcal</span>
+            </div>
+            <div class="weekly-summary"><strong id="weekly-average">0</strong><span>average kcal / day</span></div>
+            <div id="weekly-chart" class="weekly-chart" role="img" aria-label="Weekly calorie consumption chart"></div>
+            <div class="chart-legend"><span><i></i> Calories consumed</span><span id="weekly-goal-legend">Daily goal · 0 kcal</span></div>
+          </article>
+        </section>
+        <section class="card demo-plan-card" aria-labelledby="demo-plan-title">
+          <div class="card-heading demo-plan-heading">
+            <div><span class="card-kicker">YOUR PERSONALIZED PLAN</span><h2 id="demo-plan-title">Your weekly meal plan</h2><p>Choose a day to view your generated meals and log what you eat.</p></div>
+            <span class="week-badge">7 days · your plan</span>
+          </div>
+          <p id="nutrition-plan-status" class="nutrition-plan-status" role="status" aria-live="polite"></p>
+          <div class="demo-day-tabs" id="demo-day-tabs" role="tablist" aria-label="Meal plan days"></div>
+          <div class="demo-meal-grid" id="demo-meal-grid"></div>
+        </section>
+      </main>
+      <p class="tracking-toast" id="tracking-toast" role="status" aria-live="polite"></p>
+      <dialog class="meal-dialog" id="meal-dialog" aria-labelledby="meal-dialog-title">
+        <form id="entry-form" class="meal-form">
+          <div class="dialog-heading">
+            <div><span class="card-kicker">FOOD JOURNAL</span><h2 id="meal-dialog-title">Add a meal</h2></div>
+            <button class="dialog-close" id="close-meal-modal" type="button" aria-label="Close add meal form">×</button>
+          </div>
+          <label>Date<input name="date" type="date" required></label>
+          <label>Meal<select name="meal"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select></label>
+          <label class="form-wide">Meal or food name<input name="food" placeholder="e.g. avocado toast" required maxlength="120"></label>
+          <div class="nutrition-fields">
+            <label>Calories<input name="calories" type="number" min="0" step=".1" placeholder="0" required></label>
+            <label>Protein (g)<input name="protein" type="number" min="0" step=".1" placeholder="0" required></label>
+            <label>Carbs (g)<input name="carbs" type="number" min="0" step=".1" placeholder="0" required></label>
+            <label>Fat (g)<input name="fat" type="number" min="0" step=".1" placeholder="0" required></label>
+          </div>
+          <p id="form-error" class="form-error" role="alert"></p>
+          <div class="dialog-actions"><button class="button button-secondary" id="cancel-meal-modal" type="button">Cancel</button><button class="button button-primary" id="save-meal-submit" type="submit">Save meal</button></div>
+        </form>
+      </dialog>
+    </section>
+
+    <main id="admin-view" class="admin-view" hidden>
+      <aside class="admin-sidebar">
+        <a class="admin-brand" href="#admin" aria-label="EatWell Admin Dashboard"><span>e</span> EatWell <small>ADMIN</small></a>
+        <nav class="admin-menu" aria-label="Admin modules">
+          <button type="button" class="admin-menu-item is-active" data-admin-section="users"><span aria-hidden="true">👤</span> User Management</button>
+          <button type="button" class="admin-menu-item" data-admin-section="plans"><span aria-hidden="true">🥗</span> Personalized Meal Plan</button>
+          <button type="button" class="admin-menu-item" data-admin-section="recipes"><span aria-hidden="true">📖</span> Recipe Management</button>
+          <button type="button" class="admin-menu-item" data-admin-section="tracking"><span aria-hidden="true">📊</span> Nutrition Tracking</button>
+        </nav>
+        <button type="button" class="admin-logout" id="admin-logout"><span aria-hidden="true">🚪</span> Logout Admin</button>
+      </aside>
+      <section class="admin-main">
+        <header class="admin-header">
+          <div><span class="admin-eyebrow">EATWELL CONTROL CENTER</span><h1 id="admin-heading">User Management</h1></div>
+          <span class="admin-role-badge">ROLE_ADMIN</span>
+        </header>
+        <p id="admin-status" class="admin-status" role="status" aria-live="polite"></p>
+        <div id="admin-panel" class="admin-panel">
+          <section id="admin-module-users" class="admin-module"></section>
+          <section id="admin-module-plans" class="admin-module" hidden></section>
+          <section id="admin-module-recipes" class="admin-module" hidden></section>
+          <section id="admin-module-tracking" class="admin-module" hidden></section>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal-backdrop quiz-modal-backdrop" id="quiz-modal" data-quiz-image-base="assets/" aria-hidden="true">
+      <section class="dialog quiz-dialog" role="dialog" aria-modal="true" aria-labelledby="quiz-title">
+        <button class="icon-button dialog-close" type="button" data-close-modal aria-label="Close quiz">×</button>
+        <header class="quiz-wizard-header">
+          <button class="quiz-back-button" id="quiz-back" type="button" aria-label="Go to previous step" hidden>‹</button>
+          <div class="quiz-progress"><span id="quiz-step-label">STEP 1 OF 11</span><div class="progress-track"><span id="quiz-progress-bar"></span></div></div>
+        </header>
+        <div id="quiz-content" class="quiz-content-area"></div>
+        <p id="quiz-error" class="quiz-error" role="alert" aria-live="polite"></p>
+        <footer class="quiz-wizard-footer">
+          <span id="quiz-selection-hint">Choose an option to continue</span>
+          <button class="button button-primary quiz-continue" id="quiz-next" type="button" disabled>Continue <span aria-hidden="true">→</span></button>
+        </footer>
+      </section>
+    </div>
+    <div class="modal-backdrop auth-modal-backdrop" id="auth-modal" aria-hidden="true">
+      <section class="dialog auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <button class="icon-button dialog-close" type="button" data-auth-close aria-label="Close login dialog">×</button>
+        <span class="eyebrow">WELCOME TO EATWELL</span>
+        <h1 id="auth-title">Welcome back</h1>
+        <p class="auth-description" id="auth-description">Log in or create an account to continue to your personal meal plan.</p>
+        <div class="auth-tabs" role="tablist" aria-label="Account access">
+          <button class="auth-tab is-active" type="button" role="tab" aria-selected="true" data-auth-mode="login">Login</button>
+          <button class="auth-tab" type="button" role="tab" aria-selected="false" data-auth-mode="signup">Sign Up</button>
+        </div>
+        <form id="auth-form">
+          <label class="quiz-input-card" id="auth-name-field" hidden><span>Full name</span><input name="name" type="text" maxlength="80" autocomplete="name" placeholder="Your full name"></label>
+          <label class="quiz-input-card" id="auth-mobile-field" hidden><span>Mobile number</span><input id="signup-mobile" name="mobileNumber" type="tel" maxlength="10" pattern="^[0-9]{10}$" inputmode="numeric" autocomplete="tel" placeholder="0712345678" required></label>
+          <label class="quiz-input-card"><span>Email address</span><input name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" required></label>
+          <label class="quiz-input-card"><span>Password</span><input name="password" type="password" minlength="8" autocomplete="current-password" placeholder="At least 8 characters" required></label>
+          <p class="auth-error" id="auth-error" role="alert" aria-live="polite"></p>
+          <button class="button button-primary auth-submit" id="auth-submit" type="submit">Login</button>
+        </form>
+        <p class="auth-switch-copy"><span id="auth-switch-text">New to EatWell?</span> <button class="auth-switch" id="auth-switch" type="button" data-auth-mode="signup">Sign Up</button></p>
+      </section>
+    </div>
+    <div class="modal-backdrop recipe-detail-backdrop" id="recipe-detail-modal" aria-hidden="true">
+      <section class="dialog recipe-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="recipe-detail-title">
+        <button class="icon-button dialog-close" type="button" data-close-recipe aria-label="Close recipe details">×</button>
+        <div id="recipe-detail-content"></div>
+        <p class="recipe-detail-status" id="recipe-detail-status" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+    <div class="modal-backdrop profile-edit-backdrop" id="profile-edit-modal" aria-hidden="true">
+      <section class="dialog profile-edit-dialog" role="dialog" aria-modal="true" aria-labelledby="profile-edit-title">
+        <button class="icon-button dialog-close" type="button" data-profile-edit-close aria-label="Close profile editor">×</button>
+        <span class="eyebrow">YOUR ACCOUNT</span>
+        <h2 id="profile-edit-title">Edit profile</h2>
+        <p class="profile-edit-description">Update your name and mobile number.</p>
+        <form id="profile-edit-form">
+          <label class="quiz-input-card"><span>Full name</span><input name="name" type="text" maxlength="80" autocomplete="name" required></label>
+          <label class="quiz-input-card"><span>Mobile number</span><input name="mobileNumber" type="tel" maxlength="24" autocomplete="tel" required></label>
+          <p class="profile-edit-error" id="profile-edit-error" role="alert" aria-live="polite"></p>
+          <div class="profile-edit-actions">
+            <button class="button button-outline" type="button" data-profile-edit-close>Cancel</button>
+            <button class="button button-primary" id="profile-edit-submit" type="submit">Save changes</button>
+          </div>
+        </form>
+        <div class="profile-delete-account">
+          <p>Deleting your account permanently removes your profile, meal plan, and nutrition history.</p>
+          <button class="button profile-delete-account-button" id="profile-delete-account" type="button">Delete Account</button>
+        </div>
+      </section>
+    </div>
+    <p class="global-status" id="global-status" role="status" aria-live="polite"></p>
+    <script src="./js/site-nav.js?v=2" defer></script>
+    <script src="./js/app.js?v=5" defer></script>
+    <script src="./js/admin/admin-main.js?v=3" defer></script>
+    <div class="plan-overwrite-backdrop" id="plan-overwrite-modal" hidden aria-hidden="true">
+      <section class="plan-overwrite-dialog" role="dialog" aria-modal="true" aria-labelledby="plan-overwrite-title" aria-describedby="plan-overwrite-message">
+        <span class="plan-overwrite-kicker">YOUR PERSONALIZED PLAN</span>
+        <h2 id="plan-overwrite-title">You Already Have an Active Plan</h2>
+        <p id="plan-overwrite-message">You already have a personalized meal plan active. Generating a new plan will permanently delete your existing plan and nutrition logs. Do you want to continue?</p>
+        <div class="plan-overwrite-actions">
+          <button class="plan-overwrite-cancel" id="plan-overwrite-cancel" type="button">Cancel</button>
+          <button class="plan-overwrite-confirm" id="plan-overwrite-confirm" type="button">Get New Plan</button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

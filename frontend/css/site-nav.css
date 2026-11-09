@@ -1,0 +1,21 @@
+.site-nav{position:relative;z-index:15;border-bottom:1px solid rgba(71,116,86,.1);background:rgba(255,255,255,.94);box-shadow:0 5px 18px rgba(36,59,50,.035)}
+.site-nav-inner{width:min(1360px,100%);min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:26px;margin:0 auto;padding:0 32px}
+.site-brand{display:inline-flex;flex:none;align-items:center;text-decoration:none}
+.site-brand-logo{display:block;width:auto;height:64px;max-width:100%}
+.site-navigation,.site-links,.site-actions{display:flex;align-items:center}
+.site-navigation{flex:1;justify-content:flex-end;gap:clamp(18px,3vw,42px)}.site-links{gap:clamp(14px,2.2vw,30px)}
+.site-links a,.site-action{color:#65776d;font:600 12px "DM Sans",sans-serif;text-decoration:none;transition:color .16s,background .16s,border-color .16s}
+.site-links a:hover,.site-action:hover{color:#1f7a70}.site-links a.active{color:#1a4731;font-weight:700}
+.site-navigation a.active{color:#1a4731!important;font-weight:700!important}
+.site-actions{flex:none;gap:8px}.site-action{min-height:36px;display:inline-flex;align-items:center;justify-content:center;padding:0 13px;border:1px solid transparent;border-radius:10px;background:transparent;cursor:pointer}
+.site-login{border-color:#d8e7dc;color:#1f7a70}.site-login:hover{background:#f2f8f3}.site-signup,.site-logout{background:#1f7a70;color:white}.site-signup:hover,.site-logout:hover{background:#185f58;color:white}
+.site-nav-toggle{display:none}[hidden]{display:none!important}
+.results-back-button{min-height:36px;padding:0 12px;border:1px solid #d8e7dc;border-radius:10px;background:white;color:#1f7a70;font:600 12px "DM Sans",sans-serif;cursor:pointer}
+.results-back-button:hover{background:#f2f8f3}
+.module-home{min-height:min(600px,calc(100vh - 76px));display:grid;place-items:center;padding:45px 24px;background:radial-gradient(ellipse at 80% 22%,#e3f1e5 0,transparent 33%),#f4f8f2}
+.module-home-card{width:min(720px,100%);padding:clamp(26px,6vw,64px);border:1px solid #e1ebe1;border-radius:26px;background:rgba(255,255,255,.9);box-shadow:0 20px 60px rgba(54,87,70,.09)}
+.module-home-card .eyebrow{color:#779189;font-size:9px;font-weight:700;letter-spacing:1.5px}.module-home-card h1{margin:15px 0;color:#263f3a;font:700 clamp(38px,7vw,62px)/1.1 "Manrope","DM Sans",sans-serif;letter-spacing:-2.5px}
+.module-home-card h1 em{color:#1f7a70;font-style:normal}.module-home-card p:not(.eyebrow){max-width:490px;margin-bottom:22px;color:#74827e;font-size:14px;line-height:1.75}
+.module-home-card .button{min-height:45px;display:inline-flex;align-items:center;gap:10px;padding:0 17px;border:0;border-radius:12px;background:#1f7a70;color:white;font:700 12px "DM Sans",sans-serif;text-decoration:none}
+@media(max-width:900px){.site-nav-inner{min-height:68px;flex-wrap:wrap;gap:0;padding:0 22px}.site-nav-toggle{width:38px;height:36px;display:grid;align-content:center;justify-items:center;gap:5px;margin-left:auto;border:1px solid #dce8dd;border-radius:10px;background:white}.site-nav-toggle span{width:17px;height:2px;border-radius:2px;background:#397b55}.site-navigation{width:100%;flex:1 0 100%;display:none;align-items:stretch;flex-direction:column;gap:12px;padding:5px 0 16px}.site-nav.is-open .site-navigation{display:flex}.site-links{align-items:stretch;flex-direction:column;gap:0}.site-links a{padding:11px 5px;border-bottom:1px solid #edf1ed}.site-actions{justify-content:flex-start}}
+@media(max-width:480px){.site-nav-inner{padding:0 15px}.site-brand-logo{height:48px}.site-action{min-height:34px;padding:0 11px;font-size:11px}}

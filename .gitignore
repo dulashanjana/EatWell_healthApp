@@ -1,0 +1,9 @@
+# Database & Secrets Ignore
+backend/src/main/resources/application.properties
+*.env
+
+# Build & System Files
+backend/target/
+.DS_Store
+.vscode/
+.idea/
